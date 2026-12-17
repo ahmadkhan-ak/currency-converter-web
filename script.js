@@ -11,6 +11,27 @@ const toPicker = document.getElementById("toPicker");
 const msg = document.querySelector(".msg");
 const button = document.querySelector("#convertBtn");
 let resetBtn = document.querySelector("#resetBtn");
+const themeToggle = document.getElementById("themeToggle");
+
+function setTheme(theme) {
+  const isDark = theme === "dark";
+  document.documentElement.dataset.theme = isDark ? "dark" : "light";
+  const icon = themeToggle.querySelector("i");
+  icon.className = `fa-solid ${isDark ? "fa-sun" : "fa-moon"}`;
+  themeToggle.querySelector("span").textContent = isDark ? "Light" : "Dark";
+  themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} theme`);
+  themeToggle.title = `Switch to ${isDark ? "light" : "dark"} theme`;
+  try { localStorage.setItem("currency-converter-theme", isDark ? "dark" : "light"); }
+  catch { /* Keep theme switching available when storage is disabled. */ }
+}
+
+let savedTheme = "light";
+try { savedTheme = localStorage.getItem("currency-converter-theme") || "light"; }
+catch { /* Use the light theme when storage is disabled. */ }
+setTheme(savedTheme);
+themeToggle.addEventListener("click", () => {
+  setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+});
 
 // we can use our countryList object keys as the currency list
 const currencies = Object.keys(countryList); // this gives ["AED", "AFN", "XCD", ... , "ZWD"]
