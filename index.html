@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>currency-converter-web</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+</head>
+
+<body>
+  <div class="container">
+    <h2>Currency Converter</h2>
+    <form>
+      <div class="amount">
+        <p>Enter Amount</p>
+        <input type="number" value="1" min="1">
+      </div>
+
+      <div class="dropdown">
+        <div class="from">
+          <p>From</p>
+          <img id="fromFlag" src="https://flagsapi.com/US/flat/64.png" alt="flag">
+          <div class="country-picker" id="fromPicker">
+            <input class="country-search" id="fromSearch" type="search" placeholder="Search country or currency" aria-label="Search from country">
+            <button class="picker-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose source currency"></button>
+            <div class="country-options" role="listbox" aria-label="Source currencies"></div>
+            <select name="from" id="fromSelect" aria-label="Choose source currency" tabindex="-1"></select>
+          </div>
+        </div>
+        <i class="fa-solid fa-arrow-right-arrow-left"></i>
+        <div class="to">
+          <p>To</p>
+          <img id="toFlag" src="https://flagsapi.com/PK/flat/64.png" alt="flag">
+          <div class="country-picker" id="toPicker">
+            <input class="country-search" id="toSearch" type="search" placeholder="Search country or currency" aria-label="Search destination country">
+            <button class="picker-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose destination currency"></button>
+            <div class="country-options" role="listbox" aria-label="Destination currencies"></div>
+            <select name="to" id="toSelect" aria-label="Choose destination currency" tabindex="-1"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="msg"></div>
+      <button id="convertBtn">Convert</button>
+      <button id="resetBtn">Reset</button>
+    </form>
+  </div>
+<script src="codes.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+
