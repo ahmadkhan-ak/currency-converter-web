@@ -21,13 +21,13 @@ function setTheme(theme) {
   themeToggle.querySelector("span").textContent = isDark ? "Light" : "Dark";
   themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} theme`);
   themeToggle.title = `Switch to ${isDark ? "light" : "dark"} theme`;
-  try { localStorage.setItem("currency-converter-theme", isDark ? "dark" : "light"); }
+  try { localStorage.setItem("currency-converter-theme-v2", isDark ? "dark" : "light"); }
   catch { /* Keep theme switching available when storage is disabled. */ }
 }
 
-let savedTheme = "light";
-try { savedTheme = localStorage.getItem("currency-converter-theme") || "light"; }
-catch { /* Use the light theme when storage is disabled. */ }
+let savedTheme = "dark";
+try { savedTheme = localStorage.getItem("currency-converter-theme-v2") || "dark"; }
+catch { /* Use the dark theme when storage is disabled. */ }
 setTheme(savedTheme);
 themeToggle.addEventListener("click", () => {
   setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
