@@ -98,7 +98,7 @@ function renderPickerOptions(picker, select) {
 }
 
 function closePicker(picker) {
-  picker.classList.remove("is-open", "opens-up");
+  picker.classList.remove("is-open");
   picker.querySelector(".picker-trigger").setAttribute("aria-expanded", "false");
 }
 
@@ -106,8 +106,6 @@ function setupPicker(picker, select, search) {
   const trigger = picker.querySelector(".picker-trigger");
   const open = () => {
     [fromPicker, toPicker].forEach(closePicker);
-    const roomBelow = window.innerHeight - picker.getBoundingClientRect().bottom;
-    picker.classList.toggle("opens-up", roomBelow < 230);
     picker.classList.add("is-open");
     trigger.setAttribute("aria-expanded", "true");
   };
