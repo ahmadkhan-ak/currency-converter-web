@@ -97,23 +97,6 @@ function renderPickerOptions(picker, select) {
   }
 }
 
-function positionPicker(picker) {
-  if (!picker.classList.contains("is-open")) return;
-  const list = picker.querySelector(".country-options");
-  const rect = picker.querySelector(".country-search").getBoundingClientRect();
-  const gap = 6;
-  const roomBelow = window.innerHeight - rect.bottom - gap - 12;
-  const roomAbove = rect.top - gap - 12;
-  const opensUp = roomBelow < 110 && roomAbove > roomBelow;
-  const available = Math.max(110, opensUp ? roomAbove : roomBelow);
-  picker.classList.toggle("opens-up", opensUp);
-  list.style.left = `${Math.max(12, Math.min(rect.left, window.innerWidth - rect.width - 12))}px`;
-  list.style.width = `${Math.min(rect.width, window.innerWidth - 24)}px`;
-  list.style.maxHeight = `${Math.min(190, available)}px`;
-  list.style.top = opensUp ? "auto" : `${rect.bottom + gap}px`;
-  list.style.bottom = opensUp ? `${window.innerHeight - rect.top + gap}px` : "auto";
-}
-
 function closePicker(picker) {
   picker.classList.remove("is-open", "opens-up");
   picker.querySelector(".picker-trigger").setAttribute("aria-expanded", "false");
@@ -123,9 +106,10 @@ function setupPicker(picker, select, search) {
   const trigger = picker.querySelector(".picker-trigger");
   const open = () => {
     [fromPicker, toPicker].forEach(closePicker);
+    const roomBelow = window.innerHeight - picker.getBoundingClientRect().bottom;
+    picker.classList.toggle("opens-up", roomBelow < 230);
     picker.classList.add("is-open");
     trigger.setAttribute("aria-expanded", "true");
-    positionPicker(picker);
   };
   trigger.textContent = select.selectedOptions[0].textContent;
   renderPickerOptions(picker, select);
@@ -148,8 +132,6 @@ function setupPicker(picker, select, search) {
   });
 }
 
-window.addEventListener("resize", () => [fromPicker, toPicker].forEach(positionPicker));
-window.addEventListener("scroll", () => [fromPicker, toPicker].forEach(positionPicker), true);
 
 document.addEventListener("click", event => {
   [fromPicker, toPicker].forEach(picker => {
