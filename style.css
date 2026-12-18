@@ -223,3 +223,10 @@ form > button { box-shadow: 0 8px 18px rgba(39, 107, 209, .18); }
   .eyebrow { font-size: .58rem; }
   .theme-toggle { min-height: 36px; padding: 0 10px; }
 }
+:root[data-theme="dark"] .container .country-search {
+  background-color: #101218 !important;
+  color: #f0f2f6 !important;
+  border-color: #343945;
+  color-scheme: dark;
+}
+:root[data-theme="dark"] .container .country-search::placeholder { color: #a5aab5 !important; }
